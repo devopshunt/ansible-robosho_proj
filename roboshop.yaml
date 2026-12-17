@@ -74,12 +74,12 @@
     when: 
        - action == "delete"
        - item == "frontend" 
-       
+
   - name: delete ec2 instances
     amazon.aws.route53:         
         state: absent
         name: "roboshop-{{ item }}"
-        wait: false
+    #    wait: false
     loop: "{{ instances }}"
     when: action  == "delete"    
             
