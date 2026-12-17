@@ -78,6 +78,7 @@
     amazon.aws.route53:         
         state: absent
         name: "roboshop-{{ item }}"
+        wait: false
     loop: "{{ instances }}"
     when: action  == "delete"    
             
