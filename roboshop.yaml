@@ -2,7 +2,7 @@
   hosts: localhost
   connection: local
   vars:
-    instances: [ "mongodb", "redis", "mysql", "rabbitmq" ]
+    instances: [ "mongodb", "redis", "mysql", "rabbitmq", "frontend" ]
     image_id: ami-0055977a6e828a4f4
     domain_name: devopshunt.online
     action: create
