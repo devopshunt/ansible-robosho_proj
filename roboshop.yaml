@@ -5,7 +5,7 @@
     instances: [ "mongodb", "redis", "mysql", "rabbitmq", "frontend" ]
     image_id: ami-0055977a6e828a4f4
     domain_name: devopshunt.online
-    action: create
+    operation: create
   tasks:
   - name: create ec2 instances
     amazon.aws.ec2_instance:
@@ -17,7 +17,7 @@
        - roboshop-common
     loop: "{{ instances }}"
     register: ec2_output
-    when: action == "create"
+    when: operation == "create"
 
 #  - name: print output
 #    debug: 
@@ -36,7 +36,7 @@
        value: "{{ item.instances[0].private_ip_address }}"
        overwrite: true
     loop: "{{ ec2_output.results }}" 
-    when: action == "create"
+    when: operation == "create"
 
   - name: create r53 records for frontend
     amazon.aws.route53:
@@ -50,7 +50,7 @@
     loop: "{{ ec2_output.results }}" 
     when: 
      - item.item == "frontend"
-     - action == "create"
+     - operation == "create"
 
 
   - name: delete r53 records
@@ -61,7 +61,7 @@
         type: A
         ttl: 1
     loop: "{{ instances }}"
-    when: action == "delete"
+    when: operation == "delete"
 
   - name: delete r53 records for frontend
     amazon.aws.route53:         
@@ -72,7 +72,7 @@
         ttl: 1
     loop: "{{ instances }}"
     when: 
-       - action == "delete"
+       - operation == "delete"
        - item == "frontend" 
 
   - name: delete ec2 instances
@@ -81,6 +81,6 @@
        name: "roboshop-{{ item }}"
        wait: false
     loop: "{{ instances }}"
-    when: action == "delete"
+    when: operation == "delete"
    
             
